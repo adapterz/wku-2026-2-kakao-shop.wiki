@@ -180,28 +180,10 @@
 
 ---
 
-### 10. 결제 확인
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/orders/:id` | - | 필수<br>id: Number (params)<br>결제 상태 포함 조회 |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "orderId": 1, "status": "paid", "paidAt": "2024-03-26T09:59:50.000Z" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "order_not_found", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
 
 ## 결제
 
-### 11. 결제 완료 처리 (MOCK)
+### 10. 결제 완료 처리 (MOCK)
 
 **① 요청 정보**
 
@@ -217,25 +199,6 @@
 | 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
 | 404 | `{ "status": 404, "message": "order_not_found", "data": null }` |
 | 409 | `{ "status": 409, "message": "already_paid", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
-
-### 12. 결제 완료 확인
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/orders/:id` | - | 필수<br>id: Number (params)<br>결제 완료 화면 표시용 |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "orderId": 1, "status": "paid", "product": {...}, "message": "생일 축하해!" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "order_not_found", "data": null }` |
 | 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
 
 ---
@@ -275,26 +238,6 @@
 | 200 (성공) | `{ "giftId": 5, "barcode": "1234567890", "status": "unused", "productName": "상품A" }` |
 | 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
 | 404 | `{ "status": 404, "message": "gift_not_found", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
-
-### 15. 선물 사용
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| PATCH | `/api/gifts/:id/use` | - | 필수<br>id: Number (params)<br>UNUSED → USED 상태 변경, used_at 기록 |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "giftId": 5, "status": "used", "usedAt": "2024-03-26T09:59:50.000Z" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "gift_not_found", "data": null }` |
-| 409 | `{ "status": 409, "message": "already_used", "data": null }` |
 | 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
 
 ---
