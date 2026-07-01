@@ -319,6 +319,3 @@
 | 409 | `{ "status": 409, "message": "already_used", "data": null }` |
 | 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
 
----
-
-기능명을 소제목(`### N. 기능명`)으로 한 번만 명시하고, 그 아래 "① 요청 정보" / "② 응답 예시"로 구분해서 같은 단어가 중복되어 헷갈리는 문제를 없앴어요. 이대로 xlsx 파일로도 만들어드릴까요?
