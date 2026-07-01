@@ -51,11 +51,13 @@
 **① 요청 정보**
 
 | Request method | url | body | 설명 |
+|---|---|---|---|
 | POST | `/api/auth/logout` | - | 필수<br>쿠키/세션 인증 필요 (로그아웃 및 세션 파기 처리) |
 
 **② 응답 예시**
 
 | status code | 내용 |
+|---|---|
 | 200 (성공) | `{ "message": "logout_success" }` |
 | 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
 | 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
