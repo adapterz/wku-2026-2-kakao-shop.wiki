@@ -4,7 +4,7 @@
 
 ---
 
-## 회원
+## 인증
 
 ### 1. 회원가입
 
@@ -12,7 +12,7 @@
 
 | Request method | url | body | 설명 |
 |---|---|---|---|
-| POST | `/api/users` | `email: String, password: String, nickname: String` | 필수<br>email: String<br>password: String<br>nickname: String |
+| POST | `/api/auth` | `email: String, password: String, nickname: String` | 필수<br>email: String<br>password: String<br>nickname: String |
 
 **② 응답 예시**
 
