@@ -182,7 +182,7 @@
 
 | status code | 내용 |
 |---|---|
-| 200 (성공) | `{ "orderId": 1, "product": {...}, "message": "익산 여행 잘 다녀와!", "status": "paid" }` |
+| 200 (성공) | `{ "orderId": 1, "product": {...}, "message": "Have a great trip to Iksan!", "status": "paid" }` |
 | 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
 | 404 | `{ "status": 404, "message": "order_not_found", "data": null }` |
 | 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
