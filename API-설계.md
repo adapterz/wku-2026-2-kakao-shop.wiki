@@ -94,19 +94,12 @@
 **② 응답 예시**
 
 | status code | 내용 |
-|---|---|
-| 200 (성공) | `{ 
-  "data": [ 
-    { 
-      "id": 1, 
-      "name": "솜리치킨 익산역점 가마솥통닭 교환권", 
-      "price": 22000, 
-      "image": "https://dummyimage.com/600x400/000/fff&text=Somri+Chicken" 
-    } 
-  ] 
-}` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
 
+|---|---|
+
+| 200 (성공) | `{ "data": [ { "id": 1, "name": "상품A", "price": 10000, "image": "url" } ] }` |
+
+| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
 ---
 
 ### 6. 상품 상세조회
