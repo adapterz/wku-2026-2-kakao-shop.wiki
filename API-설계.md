@@ -88,6 +88,12 @@
 
 ### 5. 상품목록 조회
 
+**① 요청 정보**
+
+| Request method | url | body | 설명 |
+|---|---|---|---|
+| GET | `/api/products` | `page: Number`<br>`limit: Number` | 선택<br>page: Number<br>limit: Number |
+
 **② 응답 예시**
 
 | status code | 내용 |
