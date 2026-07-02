@@ -52,6 +52,7 @@ API 구현에 필요한 최소한의 테이블만 구성하며, M2 범위 밖의
 - 회원가입
 - 로그인
 - 로그인 상태 확인
+- 로그아웃
 
 ---
 
@@ -144,6 +145,7 @@ CREATE TABLE users (
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL,
     nickname VARCHAR(50) NOT NULL,
+    refresh_token VARCHAR(255) NULL,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     deleted_at DATETIME NULL
