@@ -191,30 +191,6 @@
 
 ---
 
-## 결제
-
-### 10. 결제 완료 처리 (MOCK)
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| POST | `/api/orders/:id/complete` | - (mock이므로 별도 파라미터 없어도 무방) | 필수<br>id: Number (params)<br>실제 PG 연동 없이 결제완료 처리, gift(기프트콘) 자동 생성 |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "orderId": 1, "status": "paid", "giftId": 5 }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "order_not_found", "data": null }` |
-| 409 | `{ "status": 409, "message": "already_paid", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-*(변경 없음 — 결제 완료 시 생성되는 gift가 "매장 교환용 기프트콘"을 의미하도록 설명만 보강)*
-
----
-
 ## 선물함 (기프트콘함)
 
 ### 11. 받은 선물 조회
