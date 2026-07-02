@@ -107,6 +107,12 @@
 
 ### 6. 상품 상세조회
 
+**① 요청 정보**
+
+| Request method | url | body | 설명 |
+|---|---|---|---|
+| GET | `/api/products/:id` | - | 필수<br>id: Number (params) |
+
 **② 응답 예시**
 
 | status code | 내용 |
@@ -212,6 +218,11 @@
 ## 선물함 (기프트콘함)
 
 ### 11. 받은 선물 조회
+**① 요청 정보**
+
+| Request method | url | body | 설명 |
+|---|---|---|---|
+| GET | `/api/gifts?status=unused` | - | 필수<br>status: String (`unused`/`used`, query)<br>인증 필요 (owner 기준) |
 
 **② 응답 예시**
 
@@ -226,6 +237,11 @@
 ---
 
 ### 12. 선물 바코드 상세 조회
+**① 요청 정보**
+
+| Request method | url | body | 설명 |
+|---|---|---|---|
+| GET | `/api/gifts/:id` | - | 필수<br>id: Number (params)<br>인증 필요 (owner 기준) |
 
 **② 응답 예시**
 
