@@ -2,6 +2,13 @@
 
 > 각 기능마다 **① 요청 정보** → **② 응답 예시** 순서로 구성
 
+## API response template
+{
+  "status": 200,
+  "code": "REQUIRED_EMAIL",
+  "message": null,
+  "data": null
+}
 ---
 
 ## 인증
