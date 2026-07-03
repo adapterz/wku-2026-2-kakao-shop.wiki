@@ -1,269 +1,159 @@
-# API 명세서 — 2팀 [상권테마]
+## 1. 인증
 
-> 각 기능마다 **① 요청 정보** → **② 응답 예시** 순서로 구성
-
-## API Response Template
-
-```json
-{
-  "status": 200,
-  "code": "REQUIRED_EMAIL",
-  "message": null,
-  "data": null
-}
-```
----
-
-## 인증
-
-### 1. 회원가입
-
-**① 요청 정보**
+### 1-1. 회원가입
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| POST | `/api/auth` | `email: String, password: String, nickname: String` | 필수<br>email: String<br>password: String<br>nickname: String |
+| --- | --- | --- | --- |
+| POST | `/api/auth/signup` | `email: String, password: String, nickname: String` | 필수: email, password, nickname |
 
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 201 (성공) | `{ "nickname": "테스트777", "createdAt": "2024-03-26T09:59:50.000Z", "updatedAt": "2024-03-26T09:59:50.000Z", "deletedAt": null }` |
-| 400 | `{ status: 400, message: 'required_email', data: null }` |
-| 400 | `{ status: 400, message: 'required_password', data: null }` |
-| 409 | `{ "status": 409, "message": "duplicate_email", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
-
-### 2. 로그인
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| POST | `/api/auth/login` | `email: String, password: String` | 필수<br>email: String<br>password: String |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "nickname": "테스트777", "createdAt": "...", "updatedAt": "...", "deletedAt": null, "authToken": "pGGXsa6vaKs615CYO0GpJjcDpN6WUjQa" }` |
-| 400 | `{ status: 400, message: 'required_email', data: null }` |
-| 400 | `{ status: 400, message: 'required_password', data: null }` |
-| 401 | `{ "status": 401, "message": "invalid_email_or_password", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
-
-### 3. 로그아웃
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| POST | `/api/auth/logout` | - | 필수<br>쿠키/세션 인증 필요 (로그아웃 및 세션 파기 처리) |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "message": "logout_success" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
-
-### 4. 로그인 상태 확인
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/auth/me` | - | 필수<br>쿠키/세션 인증 필요 |
-
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "nickname": "테스트777", "email": "test@test.com" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
----
-
-## 상품 (익산역 인근 제휴 매장 상품)
-
-
-
-### 5. 상품목록 조회
-
-**① 요청 정보**
-
-| Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/products` | `page: Number`<br>`limit: Number` | 선택<br>page: Number<br>limit: Number |
-
-**② 응답 예시**
-
-| status code | 내용 |
+| Response status | data |
 | --- | --- |
-| 200 (성공) | `{ "data": [ { "id": 1, "name": "[익산역 로컬푸드마켓] 로컬푸드 선물세트", "price": 15000, "image": "url" }, { "id": 2, "name": "[중앙시장 떡갈비거리] 떡갈비 상품권", "price": 20000, "image": "url" } ] }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
+| 201 | `{ "status":201, "code":"SIGNUP_SUCCESS", "message":null, "data":{ "userId":1, "email":"test@test.kr", "nickname":"테스트777", "createdAt":"2026-07-03T09:59:50.000Z" } }` |
+| 400 | `{ "status":400, "code":"REQUIRED_EMAIL", "message":null, "data":null }` |
+| 400 | `{ "status":400, "code":"REQUIRED_PASSWORD", "message":null, "data":null }` |
+| 400 | `{ "status":400, "code":"REQUIRED_NICKNAME", "message":null, "data":null }` |
+| 409 | `{ "status":409, "code":"EMAIL_ALREADY_EXISTS", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-▶ **변경 요약**: `name` 필드 값 안에 매장명을 `[매장명] 상품명` 형태로 포함. **필드 추가 없음.**
-
----
-
-### 6. 상품 상세조회
-
-**① 요청 정보**
+### 1-2. 로그인
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/products/:id` | - | 필수<br>id: Number (params) |
+| --- | --- | --- | --- |
+| POST | `/api/auth/login` | `email: String, password: String` | 필수: email, password |
 
-**② 응답 예시**
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"LOGIN_SUCCESS", "message":null, "data":{ "userId":1, "email":"test@test.kr", "nickname":"테스트777" } }` |
+| 400 | `{ "status":400, "code":"REQUIRED_EMAIL", "message":null, "data":null }` |
+| 400 | `{ "status":400, "code":"REQUIRED_PASSWORD", "message":null, "data":null }` |
+| 401 | `{ "status":401, "code":"INVALID_EMAIL_OR_PASSWORD", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "id": 1, "name": "[익산역 로컬푸드마켓] 로컬푸드 선물세트", "price": 15000, "description": "익산역 도보 5분, 전북 익산시 익산대로 1. 익산역 도착 후 도보 5분 거리 제휴 매장에서 사용 가능하며, 발급일로부터 3개월간 유효합니다.", "image": "url" }` |
-| 404 | `{ "status": 404, "message": "product_not_found", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-▶ **변경 요약**: 매장 주소·유효기간 안내 문구를 기존 `description` 필드 값 안에 포함. **필드 추가 없음.**
-
-
----
-
-## 주문
-
-### 7. 주문생성
-
-**① 요청 정보**
+### 1-3. 로그아웃
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| POST | `/api/orders` | `productId: Number, quantity: Number, message: String` | 필수<br>productId, quantity<br>선택<br>message (받는 사람 메시지) |
+| --- | --- | --- | --- |
+| POST | `/api/auth/logout` | - | 세션 종료, 인증 필요 |
 
-**② 응답 예시**
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"LOGOUT_SUCCESS", "message":null, "data":null }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-| status code | 내용 |
-|---|---|
-| 201 (성공) | `{ "orderId": 1, "status": "pending", "totalPrice": 15000 }` |
-| 400 | `{ status: 400, message: 'required_productId', data: null }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "product_not_found", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-*(변경 없음 — 예시 금액만 상품 시드에 맞게 조정)*
-
----
-
-### 8. 주문내역
-
-**① 요청 정보**
+### 1-4. 로그인 상태 확인
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/orders` | - | 필수<br>인증 필요 (로그인 사용자 기준) |
+| --- | --- | --- | --- |
+| GET | `/api/auth/me` | - | 세션 유효성 확인 |
 
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "data": [ { "orderId": 1, "status": "paid", "productName": "익산역 로컬푸드 선물세트" } ] }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-*(변경 없음 — 예시 상품명만 교체)*
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"SESSION_VALID", "message":null, "data":{ "userId":1, "email":"test@test.kr", "nickname":"테스트777" } }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
 ---
 
-### 9. 주문 상세보기
+## 2. 상품
 
-**① 요청 정보**
+### 2-1. 상품 목록 조회
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/orders/:id` | - | 필수<br>id: Number (params) |
+| --- | --- | --- | --- |
+| GET | `/api/products` | - | 인증 불필요 |
 
-**② 응답 예시**
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"PRODUCT_LIST_SUCCESS", "message":null, "data":[ { "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "price":23000, "thumbnailUrl":"https://.../p1.jpg" } ] }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "orderId": 1, "product": {...}, "message": "Have a great trip to Iksan!", "status": "paid" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "order_not_found", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-*(변경 없음 — 예시 메시지만 교체)*
-
----
-
-## 선물함 (기프트콘함)
-
-### 10. 받은 선물 조회
-**① 요청 정보**
+### 2-2. 상품 상세 조회
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/gifts?status=unused` | - | 필수<br>status: String (`unused`/`used`, query)<br>인증 필요 (owner 기준) |
+| --- | --- | --- | --- |
+| GET | `/api/products/:id` | - | params: productId |
 
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "data": [ { "giftId": 5, "status": "unused", "productName": "[익산역 로컬푸드마켓] 로컬푸드 선물세트" } ] }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-▶ **변경 요약**: `productName` 값에 매장명 포함. **필드 추가 없음.**
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"PRODUCT_DETAIL_SUCCESS", "message":null, "data":{ "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "price":23000, "thumbnailUrl":"https://.../p1.jpg", "description":"...", "usageInfo":"..." } }` |
+| 404 | `{ "status":404, "code":"PRODUCT_NOT_FOUND", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
 ---
 
-### 11. 선물 바코드 상세 조회
-**① 요청 정보**
+## 3. 주문
+
+### 3-1. 주문 생성
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| GET | `/api/gifts/:id` | - | 필수<br>id: Number (params)<br>인증 필요 (owner 기준) |
+| --- | --- | --- | --- |
+| POST | `/api/orders` | `productId: Number, quantity: Number, message: String` | 인증 필요, 필수: productId, quantity |
 
-**② 응답 예시**
+| Response status | data |
+| --- | --- |
+| 201 | `{ "status":201, "code":"ORDER_CREATE_SUCCESS", "message":null, "data":{ "orderId":101, "giftId":55 } }` |
+| 400 | `{ "status":400, "code":"REQUIRED_PRODUCT_ID", "message":null, "data":null }` |
+| 400 | `{ "status":400, "code":"REQUIRED_QUANTITY", "message":null, "data":null }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 404 | `{ "status":404, "code":"PRODUCT_NOT_FOUND", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "giftId": 5, "barcode": "1234567890", "status": "unused", "productName": "[익산역 로컬푸드마켓] 로컬푸드 선물세트 (전북 익산시 익산대로 1 · 발급일로부터 3개월 유효)" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "gift_not_found", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-▶ **변경 요약**: 매장 정보·유효기간을 `productName` 값 안에 텍스트로 포함. 원본 필드(giftId, barcode, status, productName) 그대로 4개 유지.
-
-
----
-
-## 바코드
-
-### 12. 바코드 사용
-
-**① 요청 정보**
+### 3-2. 주문 상세 조회
 
 | Request method | url | body | 설명 |
-|---|---|---|---|
-| PATCH | `/api/gifts/:id/use` | - | 필수<br>id: Number (params)<br>오프라인 제휴 매장에서 바코드 제시 후 매장 직원이 사용 처리 (선물 사용과 동일 엔드포인트) |
+| --- | --- | --- | --- |
+| GET | `/api/orders/:id` | - | 인증 필요, params: orderId |
 
-**② 응답 예시**
-
-| status code | 내용 |
-|---|---|
-| 200 (성공) | `{ "giftId": 5, "status": "used", "usedAt": "2024-03-26T09:59:50.000Z" }` |
-| 401 | `{ "status": 401, "message": "unauthorized", "data": null }` |
-| 404 | `{ "status": 404, "message": "gift_not_found", "data": null }` |
-| 409 | `{ "status": 409, "message": "already_used", "data": null }` |
-| 500 | `{ "status": 500, "message": "internal_server_error", "data": null }` |
-
-▶ **변경 요약**
-- 설명 문구를 "오프라인 제휴 매장 제시 시 사용"으로 명확화 (엔드포인트·응답 구조는 원본 그대로)
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"ORDER_DETAIL_SUCCESS", "message":null, "data":{ "orderId":101, "product":{ "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "thumbnailUrl":"https://.../p1.jpg" }, "quantity":1, "totalPrice":23000, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물", "giftId":55, "createdAt":"2026-07-03T10:00:00Z" } }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
+| 404 | `{ "status":404, "code":"ORDER_NOT_FOUND", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
 ---
+
+## 4. 선물함 / 바코드
+
+### 4-1. 받은 선물 조회
+
+| Request method | url | body | 설명 |
+| --- | --- | --- | --- |
+| GET | `/api/gifts?status=unused\|used` | - | 인증 필요, query: status |
+
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"GIFT_LIST_SUCCESS", "message":null, "data":[ { "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "status":"UNUSED", "createdAt":"2026-07-03T10:00:00Z" } ] }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
+
+### 4-2. 선물 바코드 상세 조회
+
+| Request method | url | body | 설명 |
+| --- | --- | --- | --- |
+| GET | `/api/gifts/:id` | - | 인증 필요, params: giftId |
+
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"UNUSED", "usedAt":null } }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
+| 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
+
+### 4-3. 바코드 사용
+
+| Request method | url | body | 설명 |
+| --- | --- | --- | --- |
+| PATCH | `/api/gifts/:id/use` | - | 인증 필요, params: giftId, UNUSED → USED |
+
+| Response status | data |
+| --- | --- |
+| 200 | `{ "status":200, "code":"GIFT_USE_SUCCESS", "message":null, "data":{ "giftId":55, "status":"USED", "usedAt":"2026-07-03T11:00:00Z" } }` |
+| 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
+| 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
+| 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
+| 409 | `{ "status":409, "code":"GIFT_ALREADY_USED", "message":null, "data":null }` |
+| 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
