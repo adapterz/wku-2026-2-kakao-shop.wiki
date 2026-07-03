@@ -147,7 +147,7 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"UNUSED", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물" } }` |
+| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"UNUSED", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"A gift for myself" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
