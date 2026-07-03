@@ -65,7 +65,7 @@
 ---
 ## 3. 상품
 
-### 2-1. 상품 목록 조회
+### 3-1. 상품 목록 조회
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
@@ -76,7 +76,7 @@
 | 200 | `{ "status":200, "code":"PRODUCT_LIST_SUCCESS", "message":null, "data":[ { "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "price":23000, "thumbnailUrl":"https://.../p1.jpg" } ] }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-### 2-2. 상품 상세 조회
+### 3-2. 상품 상세 조회
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
@@ -90,9 +90,9 @@
 
 ---
 
-## 3. 주문
+## 4. 주문
 
-### 3-1. 주문 생성 (수정)
+### 4-1. 주문 생성 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
@@ -113,7 +113,7 @@
 | 404 | `{ "status":404, "code":"RECEIVER_NOT_FOUND", "message":null, "data":null }` (receiverId에 해당하는 유저가 없을 시) |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-### 3-2. 주문 상세 조회 (수정)
+### 4-2. 주문 상세 조회 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
@@ -131,9 +131,9 @@
 
 ---
 
-## 4. 선물함 / 바코드
+## 5. 선물함 / 바코드
 
-### 4-1. 받은 선물 조회 (수정)
+### 5-1. 받은 선물 조회 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
@@ -147,7 +147,7 @@
 
 - `senderNickname`, `isSelfGift` 필드 추가 (누가 보낸 선물인지 구분)
 
-### 4-2. 선물 바코드 상세 조회 (수정)
+### 5-2. 선물 바코드 상세 조회 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
@@ -163,7 +163,7 @@
 
 - `sender`, `message` 필드 추가 (보낸 사람과 선물 메시지 표시)
 
-### 4-3. 바코드 사용
+### 5-3. 바코드 사용
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
