@@ -101,7 +101,7 @@
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| POST | `/api/orders` | `productId: Number, quantity: Number, message: String, isSelfGift: Boolean, receiverId: Number` | 인증 필요, 필수: productId, quantity, isSelfGift / isSelfGift가 false일 경우 receiverId 필수 |
+| POST | `/api/orders` | `productId: Number, quantity: Number, message: String, isSelfGift: Boolean, receiverId: Number` | 인증 필요, 필수: productId, quantity, isSelfGift / isSelfGift가 false일 경우 receiverId 필수 (receiverId는 GET /api/users/search로 사전 조회) |
 
 - `isSelfGift: true` → 주문자(로그인 유저) 본인이 선물함 소유자가 됨. `receiverId` 무시.
 - `isSelfGift: false` → `receiverId`로 지정된 유저가 선물함 소유자가 됨.
