@@ -84,64 +84,76 @@
 
 ## 3. 주문
 
-### 3-1. 주문 생성
+### 3-1. 주문 생성 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| POST | `/api/orders` | `productId: Number, quantity: Number, message: String` | 인증 필요, 필수: productId, quantity |
+| POST | `/api/orders` | `productId: Number, quantity: Number, message: String, isSelfGift: Boolean, receiverId: Number` | 인증 필요, 필수: productId, quantity, isSelfGift / isSelfGift가 false일 경우 receiverId 필수 |
+
+- `isSelfGift: true` → 주문자(로그인 유저) 본인이 선물함 소유자가 됨. `receiverId` 무시.
+- `isSelfGift: false` → `receiverId`로 지정된 유저가 선물함 소유자가 됨.
 
 | Response status | data |
 | --- | --- |
 | 201 | `{ "status":201, "code":"ORDER_CREATE_SUCCESS", "message":null, "data":{ "orderId":101, "giftId":55 } }` |
 | 400 | `{ "status":400, "code":"REQUIRED_PRODUCT_ID", "message":null, "data":null }` |
 | 400 | `{ "status":400, "code":"REQUIRED_QUANTITY", "message":null, "data":null }` |
+| 400 | `{ "status":400, "code":"REQUIRED_IS_SELF_GIFT", "message":null, "data":null }` |
+| 400 | `{ "status":400, "code":"REQUIRED_RECEIVER_ID", "message":null, "data":null }` (isSelfGift가 false인데 receiverId 누락 시) |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"PRODUCT_NOT_FOUND", "message":null, "data":null }` |
+| 404 | `{ "status":404, "code":"RECEIVER_NOT_FOUND", "message":null, "data":null }` (receiverId에 해당하는 유저가 없을 시) |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-### 3-2. 주문 상세 조회
+### 3-2. 주문 상세 조회 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| GET | `/api/orders/:id` | - | 인증 필요, params: orderId |
+| GET | `/api/orders/:id` | - | 인증 필요, params: orderId, 주문자 본인만 조회 가능 |
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"ORDER_DETAIL_SUCCESS", "message":null, "data":{ "orderId":101, "product":{ "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "thumbnailUrl":"https://.../p1.jpg" }, "quantity":1, "totalPrice":23000, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물", "giftId":55, "createdAt":"2026-07-03T10:00:00Z" } }` |
+| 200 | `{ "status":200, "code":"ORDER_DETAIL_SUCCESS", "message":null, "data":{ "orderId":101, "product":{ "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "thumbnailUrl":"https://.../p1.jpg" }, "quantity":1, "totalPrice":23000, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물", "isSelfGift":false, "receiver":{ "userId":2, "nickname":"친구닉네임" }, "giftId":55, "createdAt":"2026-07-03T10:00:00Z" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"ORDER_NOT_FOUND", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
+- `receiver` 필드 추가 (isSelfGift가 true면 `null` 또는 본인 정보 반환)
+
 ---
 
 ## 4. 선물함 / 바코드
 
-### 4-1. 받은 선물 조회
+### 4-1. 받은 선물 조회 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| GET | `/api/gifts?status=unused\|used` | - | 인증 필요, query: status |
+| GET | `/api/gifts?status=unused\|used` | - | 인증 필요, query: status, **receiverId 기준**으로 조회 (본인이 받은 선물만) |
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_LIST_SUCCESS", "message":null, "data":[ { "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "status":"UNUSED", "createdAt":"2026-07-03T10:00:00Z" } ] }` |
+| 200 | `{ "status":200, "code":"GIFT_LIST_SUCCESS", "message":null, "data":[ { "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "status":"UNUSED", "senderNickname":"보낸사람닉네임", "isSelfGift":false, "createdAt":"2026-07-03T10:00:00Z" } ] }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-### 4-2. 선물 바코드 상세 조회
+- `senderNickname`, `isSelfGift` 필드 추가 (누가 보낸 선물인지 구분)
+
+### 4-2. 선물 바코드 상세 조회 (수정)
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| GET | `/api/gifts/:id` | - | 인증 필요, params: giftId |
+| GET | `/api/gifts/:id` | - | 인증 필요, params: giftId, **소유자(receiverId)만** 조회 가능 |
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"UNUSED", "usedAt":null } }` |
+| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"UNUSED", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
+
+- `sender`, `message` 필드 추가 (보낸 사람과 선물 메시지 표시)
 
 ### 4-3. 바코드 사용
 
