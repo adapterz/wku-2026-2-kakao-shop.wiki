@@ -53,9 +53,17 @@
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
----
+--- 
+## 2. 유저
+| Request method | url | body | 설명 |
+| GET | /api/users/search?nickname={nickname} | - | 인증 필요, 받는 사람 검색 |
 
-## 2. 상품
+| Response status | data |
+| 200 | { "status":200, "code":"USER_SEARCH_SUCCESS", "message":null, "data":{ "userId":2, "nickname":"친구닉네임" } } |
+| 404 | { "status":404, "code":"USER_NOT_FOUND", "data":null } |
+
+---
+## 3. 상품
 
 ### 2-1. 상품 목록 조회
 
@@ -147,7 +155,7 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"UNUSED", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"A gift for myself" } }` |
+| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "barcodeImageUrl": "https://.../barcode/55.png", "status":"UNUSED", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"A gift for myself" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
