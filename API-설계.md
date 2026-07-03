@@ -61,6 +61,7 @@
 | Response status | data |
 | 200 | { "status":200, "code":"USER_SEARCH_SUCCESS", "message":null, "data":{ "userId":2, "nickname":"친구닉네임" } } |
 | 404 | { "status":404, "code":"USER_NOT_FOUND", "data":null } |
+| 500 | { "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null } |
 
 ---
 ## 3. 상품
