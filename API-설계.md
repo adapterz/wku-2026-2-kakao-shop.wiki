@@ -13,7 +13,10 @@
 | 400 | `{ "status":400, "code":"REQUIRED_PASSWORD", "message":null, "data":null }` |
 | 400 | `{ "status":400, "code":"REQUIRED_NICKNAME", "message":null, "data":null }` |
 | 409 | `{ "status":409, "code":"EMAIL_ALREADY_EXISTS", "message":null, "data":null }` |
+| 409 | `{ "status":409, "code":"NICKNAME_ALREADY_EXISTS", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
+
+- 회원가입에서 이미 있는 닉네임이면 가입을 막는 응답(409 NICKNAME_ALREADY_EXISTS) 추가
 
 ### 1-2. 로그인
 
@@ -78,8 +81,10 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"PRODUCT_LIST_SUCCESS", "message":null, "data":[ { "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "price":23000, "thumbnailUrl":"https://.../p1.jpg" } ] }` |
+| 200 | `{ "status":200, "code":"PRODUCT_LIST_SUCCESS", "message":null, "data":[ { "id":1, "name":"익산역 아메리카노 교환권", "brand":"익산역점", "price":4500, "thumbnailUrl":"https://.../p1.jpg" } ] }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
+
+- 전체적으로 예시 데이터를 익산 테마로 교체
 
 ### 3-2. 상품 상세 조회
 
@@ -89,9 +94,11 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"PRODUCT_DETAIL_SUCCESS", "message":null, "data":{ "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "price":23000, "thumbnailUrl":"https://.../p1.jpg", "description":"...", "usageInfo":"..." } }` |
+| 200 | `{ "status":200, "code":"PRODUCT_DETAIL_SUCCESS", "message":null, "data":{ "id":1, "name":"익산역 아메리카노 교환권", "brand":"익산역점", "price":4500, "thumbnailUrl":"https://.../p1.jpg", "description":"...", "usageInfo":"발급일로부터 30일 이내 사용 가능" } }` |
 | 404 | `{ "status":404, "code":"PRODUCT_NOT_FOUND", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
+
+- `usageInfo` 문구 안에 글자로만 표시 (발급일로부터 30일 이내 사용 가능)
 
 ---
 
@@ -126,13 +133,13 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"ORDER_DETAIL_SUCCESS", "message":null, "data":{ "orderId":101, "product":{ "id":1, "name":"메쉬 핑크 쿠션 [각인+포장] 단독", "brand":"입생로랑", "thumbnailUrl":"https://.../p1.jpg" }, "quantity":1, "totalPrice":23000, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물", "isSelfGift":false, "receiver":{ "userId":2, "nickname":"친구닉네임" }, "giftId":55, "createdAt":"2026-07-03T10:00:00Z" } }` |
+| 200 | `{ "status":200, "code":"ORDER_DETAIL_SUCCESS", "message":null, "data":{ "orderId":101, "product":{ "id":1, "name":"익산역 아메리카노 교환권", "brand":"익산역점", "thumbnailUrl":"https://.../p1.jpg" }, "quantity":1, "totalPrice":4500, "message":"나는 내가 챙긴다! 소중한 나에게 주는 선물", "isSelfGift":false, "receiver":{ "userId":2, "nickname":"친구닉네임" }, "giftId":55, "createdAt":"2026-07-03T10:00:00Z" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"ORDER_NOT_FOUND", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
-- `receiver` 필드 추가 (isSelfGift가 true면 `null` 또는 본인 정보 반환)
+- `receiver` 필드 추가. isSelfGift가 true인 경우에도 receiver에 본인 정보를 그대로 반환 (null 반환하지 않음)
 
 ---
 
@@ -146,11 +153,12 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_LIST_SUCCESS", "message":null, "data":[ { "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "status":"UNUSED", "senderNickname":"보낸사람닉네임", "isSelfGift":false, "createdAt":"2026-07-03T10:00:00Z" } ] }` |
+| 200 | `{ "status":200, "code":"GIFT_LIST_SUCCESS", "message":null, "data":[ { "giftId":55, "productName":"익산역 아메리카노 교환권", "thumbnailUrl":"https://.../p1.jpg", "status":"unused", "senderNickname":"보낸사람닉네임", "isSelfGift":false, "createdAt":"2026-07-03T10:00:00Z" } ] }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
 - `senderNickname`, `isSelfGift` 필드 추가 (누가 보낸 선물인지 구분)
+- `status` 값은 소문자 `unused`, `used`로 통일 (쿼리, 응답, DB 저장값 모두 동일하게 적용)
 
 ### 5-2. 선물 바코드 상세 조회 (수정)
 
@@ -160,23 +168,25 @@
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"메쉬 핑크 쿠션 [각인+포장] 단독", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "barcodeImageUrl": "https://.../barcode/55.png", "status":"UNUSED", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"A gift for myself" } }` |
+| 200 | `{ "status":200, "code":"GIFT_DETAIL_SUCCESS", "message":null, "data":{ "giftId":55, "productName":"익산역 아메리카노 교환권", "thumbnailUrl":"https://.../p1.jpg", "barcode":"880123456789", "status":"unused", "usedAt":null, "sender":{ "userId":1, "nickname":"보낸사람닉네임" }, "message":"A gift for myself" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
 | 500 | `{ "status":500, "code":"INTERNAL_SERVER_ERROR", "message":null, "data":null }` |
 
 - `sender`, `message` 필드 추가 (보낸 사람과 선물 메시지 표시)
+- `barcodeImageUrl` 삭제. 응답에는 barcode 문자열 하나만 유지.
+- `status` 값은 소문자 `unused`, `used`로 통일
 
 ### 5-3. 바코드 사용
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| PATCH | `/api/gifts/:id/use` | - | 인증 필요, params: giftId, UNUSED → USED |
+| PATCH | `/api/gifts/:id/use` | - | 인증 필요, params: giftId, unused → used |
 
 | Response status | data |
 | --- | --- |
-| 200 | `{ "status":200, "code":"GIFT_USE_SUCCESS", "message":null, "data":{ "giftId":55, "status":"USED", "usedAt":"2026-07-03T11:00:00Z" } }` |
+| 200 | `{ "status":200, "code":"GIFT_USE_SUCCESS", "message":null, "data":{ "giftId":55, "status":"used", "usedAt":"2026-07-03T11:00:00Z" } }` |
 | 401 | `{ "status":401, "code":"UNAUTHORIZED", "message":null, "data":null }` |
 | 403 | `{ "status":403, "code":"FORBIDDEN_NOT_OWNER", "message":null, "data":null }` |
 | 404 | `{ "status":404, "code":"GIFT_NOT_FOUND", "message":null, "data":null }` |
