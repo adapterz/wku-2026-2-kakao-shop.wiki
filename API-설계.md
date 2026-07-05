@@ -146,7 +146,7 @@
 
 | Request method | url | body | 설명 |
 | --- | --- | --- | --- |
-| GET | `/api/gifts?status=unused\|used` | - | 인증 필요, query: status, **receiverId 기준**으로 조회 (본인이 받은 선물만), status가 선택 사항이며, 값을 생략하고 GET /api/gifts로 호출하면 받은 선물 전체를 반환한다 |
+| GET | `/api/gifts?status=unused\|used` | - | 인증 필요, query: status, **receiverId 기준**으로 조회 (본인이 받은 선물만), status는 선택 사항이며, 값이 없으면 받은 선물 전체를 반환 |
 
 | Response status | data |
 | --- | --- |
