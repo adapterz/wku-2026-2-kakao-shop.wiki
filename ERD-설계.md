@@ -126,4 +126,4 @@ orders (1) ── (1) gifts        [gifts.order_id UNIQUE]
 
 ## 7. 첨부
 
-- 참고 API 명세서: (위에서 최종 수정 완료한 API 명세서 링크/문서 첨부)
+- 참고 API 명세서: https://github.com/adapterz/wku-2026-2-kakao-shop/wiki/API-%EC%84%A4%EA%B3%84
