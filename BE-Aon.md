@@ -42,6 +42,7 @@
 >## 2. API 명세서 및 ERD 설계
 >
 > API 명세서 : https://github.com/adapterz/wku-2026-2-kakao-shop/wiki/API-%EC%84%A4%EA%B3%84
+>
 > ERD 설계 : https://github.com/adapterz/wku-2026-2-kakao-shop/wiki/ERD-%EC%84%A4%EA%B3%84
 
 ### 작업 내용
