@@ -1,16 +1,16 @@
 # 2팀 위키
 
 
-## 설계 문서
-- [API 설계](API-설계)
-- [ERD 설계](ERD-설계)
-
-
 ## 직무별 문서화
 - [BE-Aon](BE-Aon)
 - [FE-miku](FE-miku)
 - [DB-Todd](DB-Todd)
 - [Cloud-Bio](Cloud-Bio)
+
+
+## 설계 문서
+- [API 설계](API-설계)
+- [ERD 설계](ERD-설계)
 
 
 ## 데일리스크럼
