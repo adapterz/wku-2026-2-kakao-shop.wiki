@@ -2,10 +2,10 @@
 
 
 ## 직무별 문서화
-- [BE-Aon](BE-Aon)
-- [FE-miku](FE-miku)
-- [DB-Todd](DB-Todd)
-- [Cloud-Bio](Cloud-Bio)
+- [BE](BE)
+- [FE](FE)
+- [DB](DB)
+- [Cloud](Cloud)
 
 
 ## 설계 문서
