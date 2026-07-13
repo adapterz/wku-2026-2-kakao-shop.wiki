@@ -50,8 +50,7 @@
  
 ### 6-1. 홈 화면
 
-<img width="541" height="912" alt="home" src="https://github.com/user-attachments/assets/f9400f6b-de16-4294-a3dc-90641956c031" /> 
-<img width="485" height="915" alt="home2" src="https://github.com/user-attachments/assets/90857310-0577-4221-9145-a2dfa4041cd1" />
+<img width="541" height="912" alt="home" src="https://github.com/user-attachments/assets/f9400f6b-de16-4294-a3dc-90641956c031" /> <img width="485" height="915" alt="home2" src="https://github.com/user-attachments/assets/90857310-0577-4221-9145-a2dfa4041cd1" />
 <br>
  
 | 비교 항목 | 기존 화면 | 개선 방향 |
