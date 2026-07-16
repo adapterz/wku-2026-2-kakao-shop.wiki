@@ -149,3 +149,98 @@
 
 ---
 
+# GPG 키 등록 → 공식 저장소 추가 → 설치
+## 1. Docker 설치 (EC2)
+```bash
+curl -fsSL https://download.docker.com/linux/ubuntu/gpg | sudo gpg --dearmor -o /etc/apt/keyrings/docker.gpg
+echo "deb [...] https://download.docker.com/linux/ubuntu ..." | sudo tee /etc/apt/sources.list.d/docker.list
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io docker-compose-plugin
+```
+
+## 2. Dockerfile 작성
+```bash
+FROM node:24
+WORKDIR /app
+COPY package*.json ./
+RUN npm install --omit=dev
+COPY . .
+EXPOSE 3000
+CMD ["node", "app.js"]
+```
+package.json 먼저 복사 → npm install 레이어 캐싱, 코드만 바뀌면 재빌드 빨라짐
+
+## 3. Nginx 설정 레포화
+EC2의 /etc/nginx/sites-available/iksan.store → nginx/iksan.store.conf로 git 편입
+```bash
+- proxy_pass http://localhost:3000/;
++ proxy_pass http://app:3000/;
+```
+## 4. docker-compose.yml 작성
+```bash
+services:
+  app:
+    build: .
+    env_file: [.env]
+    restart: unless-stopped
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  nginx:
+    image: nginx:latest
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./nginx/iksan.store.conf:/etc/nginx/conf.d/default.conf:ro
+      - /etc/letsencrypt:/etc/letsencrypt:ro
+    depends_on: [app]
+```
+.env의 DB_HOST를 host.docker.internal로 변경
+
+## 5. 단계별 검증
+### app만 먼저 (포트 미노출, 컨테이너 내부에서 curl로 확인)
+```bash
+docker compose up -d --build app
+```
+
+### nginx는 임시 포트로 (라이브 사이트 안 건드림)
+```bash
+docker run -d -p 8080:80 -p 8443:443 ... nginx:latest
+```
+둘 다 정상 확인 후 실전환 진행
+
+## 6. 실제 전환
+```bash
+sudo systemctl stop nginx && sudo systemctl disable nginx
+docker compose up -d --build
+pm2 stop wku-2026-2-kakao-shop && pm2 save
+```
+
+## 7. 인증서 갱신 훅 조정
+/etc/letsencrypt/renewal/iksan.store.conf에 추가:
+```bash
+renew_hook = docker exec wku-2026-2-kakao-shop-nginx-1 nginx -s reload
+```
+## 8. CI/CD 적용
+### deploy.sh
+```bash
+- docker compose up -d --build
++ docker compose pull
++ docker compose up -d
+```
+### docker-compose.yml
+```bash
+- build: .
++ image: ghcr.io/adapterz/wku-2026-2-kakao-shop:latest
+```
+.github/workflows/deploy.yml 작성 → main push 시 빌드+ghcr.io 업로드+EC2 SSH 자동배포
+
+## 겪은 문제 & 해결
+
+| 문제 | 해결 |
+| --- | --- |
+| workflow 파일 push 거부 | 토큰에 workflow 권한 추가 |
+| docker pull unauthorized | sudo usermod -aG docker ubuntu (root/ubuntu 자격증명 불일치 해결) |
+| 자동배포 반복 실패(local changes 충돌) | deploy.sh 실행권한을 git에 커밋 |
+
+## 최종 구조
+main push → GitHub Actions(빌드+ghcr.io 업로드) → EC2 SSH 자동 접속 → deploy.sh(pull+재시작)
+
+## 결과
+수동 SSH 배포 → **main 머지만으로 자동 배포** 완성
